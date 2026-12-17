@@ -1,0 +1,75 @@
+/* Health Plan Picker. Uses the site's design tokens so every style (stack, editorial, glass, brutal, playful) applies. */
+
+.pp { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; align-items: start; padding-bottom: 48px; }
+@media (max-width: 960px) { .pp { grid-template-columns: 1fr; } }
+
+.pp-inputs { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.pp-step { margin: 0; border: var(--bw) solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 22px 22px 24px; min-width: 0; }
+.pp-step legend, .pp-step summary { font-family: var(--display); font-weight: var(--display-weight); text-transform: var(--display-case); letter-spacing: var(--display-track); font-size: 22px; color: var(--text); padding: 0 6px; }
+.pp-fine summary { cursor: pointer; list-style: none; padding: 0; }
+.pp-fine summary::-webkit-details-marker { display: none; }
+.pp-fine summary em { font-family: var(--mono); font-style: normal; font-size: 12px; color: var(--accent-ink); text-transform: none; }
+.pp-num { font-family: var(--mono); font-size: 13px; color: var(--accent-ink); margin-right: 6px; vertical-align: 3px; }
+.pp-hint { margin: 10px 0 14px; color: var(--muted); font-size: 14px; }
+
+.pp-seg { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.pp-pill, .pp-issue {
+  background: transparent; border: var(--bw) solid var(--line-2); border-radius: var(--radius-btn);
+  color: var(--text-2); font-family: var(--body); font-size: 15px; min-height: 44px; padding: 10px 16px; cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.pp-pill:hover, .pp-issue:hover { border-color: var(--accent); color: var(--text); }
+.pp-pill[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+
+.pp-issues { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.pp-issue { display: flex; align-items: center; gap: 10px; text-align: left; font-size: 14px; }
+.pp-issue[aria-pressed="true"] { border-color: var(--accent); background: rgba(var(--accent-rgb), 0.1); color: var(--text); }
+.pp-check { flex: 0 0 22px; height: 22px; display: grid; place-items: center; border: var(--bw) solid var(--line-2); border-radius: var(--radius-sm); font-family: var(--mono); font-size: 13px; color: var(--dim); }
+.pp-issue[aria-pressed="true"] .pp-check { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+.pp-toggle { display: flex; gap: 12px; align-items: flex-start; margin-top: 14px; font-size: 15px; color: var(--text-2); cursor: pointer; min-height: 44px; }
+.pp-toggle input { width: 20px; height: 20px; margin-top: 1px; accent-color: var(--accent); flex: 0 0 auto; }
+
+.pp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px 20px; margin-bottom: 18px; }
+.pp-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: var(--bw) solid var(--line-3); }
+.pp-row label { font-size: 14px; color: var(--text-2); display: flex; flex-direction: column; gap: 2px; }
+.pp-row small { font-family: var(--mono); font-size: 11px; color: var(--dim); }
+.pp-stepper { display: flex; align-items: center; border: var(--bw) solid var(--line-2); border-radius: var(--radius-btn); flex: 0 0 auto; }
+.pp-stepper button { width: 36px; height: 40px; background: transparent; border: 0; color: var(--text); font-size: 18px; cursor: pointer; }
+.pp-stepper button:hover { color: var(--accent-ink); }
+.pp-stepper input { width: 44px; height: 40px; text-align: center; background: transparent; border: 0; color: var(--text); font-family: var(--mono); font-size: 14px; -moz-appearance: textfield; }
+.pp-stepper input::-webkit-outer-spin-button, .pp-stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+.pp-result { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+@media (max-width: 960px) { .pp-result { position: static; } }
+.pp-label { margin: 0 0 10px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+.pp-best { border: var(--bw) solid var(--c, var(--accent)); border-top-width: 4px; border-radius: var(--radius); background: var(--surface-2); padding: 22px 24px; }
+.pp-best-name { margin: 0; font-family: var(--display); font-weight: var(--display-weight); text-transform: var(--display-case); font-size: 40px; line-height: 1; color: var(--c); }
+.pp-best-total { margin: 14px 0 4px; font-family: var(--display); font-weight: var(--display-weight); font-size: 34px; color: var(--text); }
+.pp-best-total span { font-family: var(--body); font-weight: 400; font-size: 15px; color: var(--muted); text-transform: none; }
+.pp-best-split { margin: 0; color: var(--muted); font-size: 14px; }
+.pp-reasons { margin: 16px 0 0; padding-left: 18px; color: var(--text-2); font-size: 14px; line-height: 1.6; }
+
+.pp-rank, .pp-warn { border: var(--bw) solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 20px 22px; }
+.pp-bar { margin-bottom: 14px; }
+.pp-bar-top { display: flex; justify-content: space-between; font-size: 14px; color: var(--text-2); margin-bottom: 6px; }
+.pp-bar-top span { color: var(--c); font-weight: 600; }
+.pp-bar-top strong { color: var(--text); }
+.pp-track { display: flex; height: 10px; background: var(--line-3); border-radius: 2px; overflow: hidden; }
+.pp-prem { display: inline-block; background: var(--c, var(--text-3)); transition: width 0.3s ease; }
+.pp-care { display: inline-block; background: #f2a65a; transition: width 0.3s ease; }
+.pp-bar-sub { margin-top: 5px; font-family: var(--mono); font-size: 11px; color: var(--dim); }
+.pp-legend { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--dim); margin-top: 4px; }
+.pp-legend span { width: 12px; height: 10px; }
+.pp-legend .pp-prem { background: var(--text-3); margin-left: 0; }
+.pp-legend .pp-care { margin-left: 10px; }
+.pp-excluded { margin: 10px 0 0; font-size: 13px; color: var(--dim); }
+.pp-warn ul { margin: 0; padding-left: 18px; color: var(--text-2); font-size: 14px; line-height: 1.6; }
+
+.pp-foot { padding-bottom: 96px; color: var(--dim); font-size: 13px; line-height: 1.7; max-width: 900px; }
+.pp-foot p { margin: 0 0 10px; }
+.pp-foot a { color: var(--accent-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-prem, .pp-care, .pp-pill, .pp-issue { transition: none; }
+}
